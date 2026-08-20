@@ -1,0 +1,37 @@
+<h2>{{title}}</h2>
+<p class="subtitle">Listado de servicios disponibles para reservar (renderizado desde el servidor).</p>
+
+{{#if hasServices}}
+<table class="table">
+  <thead>
+    <tr>
+      <th>Nombre</th>
+      <th>Descripción</th>
+      <th>Duración</th>
+      <th>Precio</th>
+      <th>Categoría</th>
+      <th>Disponible</th>
+    </tr>
+  </thead>
+  <tbody>
+    {{#each services}}
+    <tr>
+      <td>{{this.name}}</td>
+      <td>{{this.description}}</td>
+      <td>{{this.duration}} min</td>
+      <td>${{this.price}}</td>
+      <td>{{this.category}}</td>
+      <td>
+        {{#if this.available}}
+          <span class="badge badge-ok">Sí</span>
+        {{else}}
+          <span class="badge badge-off">No</span>
+        {{/if}}
+      </td>
+    </tr>
+    {{/each}}
+  </tbody>
+</table>
+{{else}}
+<p class="empty">Todavía no hay servicios cargados. Podés crear uno desde <code>POST /api/services</code>.</p>
+{{/if}}

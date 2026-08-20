@@ -1,0 +1,47 @@
+<h2>{{title}}</h2>
+<p class="subtitle">
+  Esta vista se actualiza sola por WebSocket cuando se crea, edita o elimina un servicio
+  (probalo creando o borrando un servicio desde Postman mientras tenés esta página abierta).
+</p>
+
+<form id="createServiceForm" class="form">
+  <input type="text" name="name" placeholder="Nombre" required />
+  <input type="text" name="description" placeholder="Descripción" required />
+  <input type="number" name="duration" placeholder="Duración (min)" min="1" required />
+  <input type="number" name="price" placeholder="Precio" min="0" required />
+  <input type="text" name="category" placeholder="Categoría" required />
+  <button type="submit">Crear servicio</button>
+</form>
+
+<table class="table">
+  <thead>
+    <tr>
+      <th>Nombre</th>
+      <th>Descripción</th>
+      <th>Duración</th>
+      <th>Precio</th>
+      <th>Categoría</th>
+      <th>Disponible</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody id="servicesBody">
+    {{#each services}}
+    <tr data-id="{{this._id}}">
+      <td>{{this.name}}</td>
+      <td>{{this.description}}</td>
+      <td>{{this.duration}} min</td>
+      <td>${{this.price}}</td>
+      <td>{{this.category}}</td>
+      <td>{{#if this.available}}Sí{{else}}No{{/if}}</td>
+      <td><button class="delete-btn" data-id="{{this._id}}">Eliminar</button></td>
+    </tr>
+    {{/each}}
+  </tbody>
+</table>
+<p id="emptyMessage" class="empty" style="{{#if hasServices}}display:none;{{/if}}">
+  Todavía no hay servicios cargados.
+</p>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="/js/realtimeServices.js"></script>

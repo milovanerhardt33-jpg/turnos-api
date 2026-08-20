@@ -1,0 +1,38 @@
+<h2>{{title}}</h2>
+
+<div class="card">
+  <p><strong>Cliente:</strong> {{booking.clientName}} ({{booking.clientEmail}})</p>
+  <p><strong>Fecha:</strong> {{booking.date}} — {{booking.time}}</p>
+  <p><strong>Estado:</strong> {{booking.status}}</p>
+</div>
+
+{{#if hasItems}}
+<table class="table">
+  <thead>
+    <tr>
+      <th>Servicio</th>
+      <th>Precio</th>
+      <th>Cantidad</th>
+      <th>Subtotal</th>
+    </tr>
+  </thead>
+  <tbody>
+    {{#each items}}
+    <tr>
+      <td>{{this.name}}</td>
+      <td>${{this.price}}</td>
+      <td>{{this.quantity}}</td>
+      <td>${{this.subtotal}}</td>
+    </tr>
+    {{/each}}
+  </tbody>
+  <tfoot>
+    <tr>
+      <td colspan="3">Total</td>
+      <td>${{total}}</td>
+    </tr>
+  </tfoot>
+</table>
+{{else}}
+<p class="empty">Esta reserva todavía no tiene servicios agregados.</p>
+{{/if}}

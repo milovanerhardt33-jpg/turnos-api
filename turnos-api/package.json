@@ -1,0 +1,33 @@
+{
+  "name": "turnos-api",
+  "version": "3.0.0",
+  "description": "Sistema Backend de Turnos y Reservas: API REST con Node.js, Express y MongoDB, arquitectura en capas (routes, controllers, services, repositories, DAO), filtros/paginación/orden, validación con Zod, vistas server-side con Handlebars y actualizaciones en tiempo real con WebSockets",
+  "main": "src/server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "keywords": [
+    "node",
+    "express",
+    "mongodb",
+    "mongoose",
+    "websockets",
+    "socket.io",
+    "handlebars",
+    "api",
+    "reservas",
+    "arquitectura-en-capas"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "express-handlebars": "^7.1.2",
+    "mongoose": "^8.5.0",
+    "socket.io": "^4.7.5",
+    "zod": "^3.23.8"
+  }
+}
